@@ -1,0 +1,52 @@
+{
+  "name": "payload-cms",
+  "version": "1.0.0",
+  "description": "Headless CMS for blog platform",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start -p ${PORT:-3000}",
+    "payload": "payload",
+    "generate:types": "payload generate:types",
+    "generate:graphQLSchema": "payload generate:graphQLSchema",
+    "db:start": "docker-compose up -d postgres",
+    "db:stop": "docker-compose stop postgres",
+    "db:migrate": "payload migrate",
+    "db:seed": "tsx src/seed/index.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.0.0",
+    "@aws-sdk/s3-request-presigner": "^3.0.0",
+    "@payloadcms/db-postgres": "^3.87.0",
+    "@payloadcms/next": "^3.87.0",
+    "@payloadcms/payload-cloud": "^3.87.0",
+    "@payloadcms/richtext-lexical": "^3.87.0",
+    "@payloadcms/storage-s3": "^3.87.0",
+    "@types/dompurify": "^3.0.5",
+    "cross-env": "^7.0.3",
+    "dompurify": "^3.4.12",
+    "form-data": "^4.0.0",
+    "graphql": "^16.8.1",
+    "mailgun.js": "^10.0.0",
+    "next": "^15.5.22",
+    "nodemailer": "^9.0.3",
+    "payload": "^3.87.0",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "resend": "^3.0.0",
+    "sharp": "^0.35.3",
+    "zod": "^3.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.5.4",
+    "@types/react": "19.0.1",
+    "@types/react-dom": "19.0.1",
+    "tsx": "4.19.2",
+    "typescript": "5.7.2"
+  },
+  "engines": {
+    "node": "^18.20.2 || >=20.9.0"
+  }
+}
